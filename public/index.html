@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieHub - Discover Trending Movies</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h1><i class="fas fa-film"></i> MovieHub</h1>
+                </div>
+                <div class="nav-search">
+                    <input type="text" id="searchInput" placeholder="Search movies..." class="search-input">
+                    <button id="searchBtn" class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="nav-menu">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#trending" class="nav-link">Trending</a>
+                    <a href="#genres" class="nav-link">Genres</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <h1>Discover Amazing Movies</h1>
+                <p>Explore trending movies across all genres and find where to watch them</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('trending')">
+                        <i class="fas fa-play"></i> Explore Now
+                    </button>
+                </div>
+            </div>
+            <div class="hero-background"></div>
+        </section>
+
+        <!-- Trending Movies Section -->
+        <section class="trending-section" id="trending">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-fire"></i> Trending Now</h2>
+                    <p>Most popular movies right now</p>
+                </div>
+                <div class="movie-grid" id="trendingMovies">
+                    <!-- Trending movies will be loaded here -->
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading movies...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Genres Section -->
+        <section class="genres-section" id="genres">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-tags"></i> Browse by Genre</h2>
+                    <p>Find movies by your favorite genre</p>
+                </div>
+                
+                <!-- Genre Navigation -->
+                <div class="genre-nav" id="genreNav">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Loading genres...
+                    </div>
+                </div>
+
+                <!-- Genre Movie Grids -->
+                <div class="genre-content" id="genreContent">
+                    <!-- Genre-specific movie grids will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Results Section -->
+        <section class="search-results-section" id="searchResults" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-search"></i> Search Results</h2>
+                    <p id="searchResultsText">Search results will appear here</p>
+                </div>
+                <div class="movie-grid" id="searchMovies">
+                    <!-- Search results will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Movie Details Modal -->
+    <div class="modal-overlay" id="movieModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="modal-body" id="modalBody">
+                <!-- Movie details will be loaded here -->
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Loading movie details...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about-section" id="about" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-info-circle"></i> About MovieHub</h2>
+                <p>Learn more about our platform</p>
+            </div>
+            <div class="about-content">
+                <div class="about-grid">
+                    <div class="about-card">
+                        <i class="fas fa-search"></i>
+                        <h3>Discover Movies</h3>
+                        <p>Browse through thousands of top-rated movies from IMDB's extensive database. Find your next favorite film with our easy-to-use search and filtering system.</p>
+                    </div>
+                    <div class="about-card">
+                        <i class="fas fa-star"></i>
+                        <h3>Top Rated Content</h3>
+                        <p>All movies are sourced from IMDB's top 1000 list, ensuring you get access to the highest quality and most acclaimed films of all time.</p>
+                    </div>
+                    <div class="about-card">
+                        <i class="fas fa-filter"></i>
+                        <h3>Genre Filtering</h3>
+                        <p>Easily browse movies by genre - from action-packed thrillers to heartwarming dramas. Find exactly what you're in the mood for.</p>
+                    </div>
+                    <div class="about-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Responsive Design</h3>
+                        <p>Enjoy a seamless experience across all devices. Our platform works perfectly on desktop, tablet, and mobile devices.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+                <p>Get in touch with our team</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>support@moviehub.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Address</h4>
+                                <p>123 Movie Street<br>Hollywood, CA 90210</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Support Hours</h4>
+                                <p>Mon-Fri: 9:00 AM - 6:00 PM PST</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" name="subject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-film"></i> MovieHub</h3>
+                    <p>Your ultimate destination for movie discovery. Browse through thousands of top-rated movies, explore different genres, and find your next favorite film.</p>
+                    <div class="footer-stats">
+                        <div class="stat-item">
+                            <strong>1000+</strong>
+                            <span>Movies</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>15+</strong>
+                            <span>Genres</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>24/7</strong>
+                            <span>Access</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" onclick="showSection('hero')"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#trending" onclick="showSection('trending')"><i class="fas fa-fire"></i> Trending</a></li>
+                        <li><a href="#genres" onclick="showSection('genres')"><i class="fas fa-tags"></i> Genres</a></li>
+                        <li><a href="#about" onclick="showSection('about')"><i class="fas fa-info-circle"></i> About</a></li>
+                        <li><a href="#contact" onclick="showSection('contact')"><i class="fas fa-envelope"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Movie Categories</h4>
+                    <ul>
+                        <li><a href="#" onclick="filterByGenre('Drama')">Drama Movies</a></li>
+                        <li><a href="#" onclick="filterByGenre('Action')">Action Movies</a></li>
+                        <li><a href="#" onclick="filterByGenre('Comedy')">Comedy Movies</a></li>
+                        <li><a href="#" onclick="filterByGenre('Crime')">Crime Movies</a></li>
+                        <li><a href="#" onclick="filterByGenre('Animation')">Animation Movies</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <p>Follow us for the latest movie updates and recommendations.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook" class="social-link">
+                            <i class="fab fa-facebook"></i>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="#" title="Twitter" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                            <span>Twitter</span>
+                        </a>
+                        <a href="#" title="Instagram" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="#" title="YouTube" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                            <span>YouTube</span>
+                        </a>
+                    </div>
+                    <div class="newsletter">
+                        <h5>Newsletter</h5>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Your email address">
+                            <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="footer-left">
+                        <p>&copy; 2024 MovieHub. All rights reserved.</p>
+                    </div>
+                    <div class="footer-center">
+                        <p>Made with <i class="fas fa-heart"></i> for movie lovers</p>
+                    </div>
+                    <div class="footer-right">
+                        <a href="#">Privacy Policy</a>
+                        <span>|</span>
+                        <a href="#">Terms of Service</a>
+                        <span>|</span>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- JavaScript -->
+    <script src="/js/app.js"></script>
+</body>
+</html>
